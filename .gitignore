@@ -63,3 +63,4 @@ dist-ssr/
 data/
 *.db
 *.mv.db
+certs/
