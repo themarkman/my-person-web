@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: docsite-backend
+    restart: always
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "8080:8080"
+    volumes:
+      - backend_data:/app/data
+
+  frontend:
+    build: ./frontend
+    container_name: docsite-frontend
+    restart: always
+    depends_on:
+      - backend
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "80:80"
+
+volumes:
+  backend_data:
